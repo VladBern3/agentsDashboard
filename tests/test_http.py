@@ -385,7 +385,7 @@ class EscapingTest(ServerTestCase):
         self.check_doc(json.loads(got[1]))
 
     def test_invalid_utf8_surrogate_in_input_is_handled(self):
-        # DEF-3: a lone surrogate (valid JSON escape) makes .encode("utf-8") raise
+        # regression (DEF-3): a lone surrogate (valid JSON escape) must not break encoding
         self.team.write_raw(
             "events.jsonl",
             '{"ts":"2026-12-08T10:00:00Z","agent":"a","type":"t","message":"x\\ud83dy"}\n',
@@ -395,10 +395,6 @@ class EscapingTest(ServerTestCase):
             status, _, body = srv.request("GET", "/api/state")
         self.assertEqual(status, 200)
         json.loads(body)
-
-    test_invalid_utf8_surrogate_in_input_is_handled = unittest.expectedFailure(  # DEF-3
-        test_invalid_utf8_surrogate_in_input_is_handled
-    )
 
 
 class SecretTest(ServerTestCase):

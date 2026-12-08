@@ -163,7 +163,7 @@ class InvalidShapeTest(TeamTestCase):
         st = self.team.state()
         self.assertEqual(len(st["agents"]), 4)
 
-    @unittest.expectedFailure  # DEF-2: json.loads RecursionError is not caught (only ValueError)
+    # regression (DEF-2): json.loads RecursionError must be treated as invalid JSON
     def test_deeply_nested_json_does_not_raise(self):
         self.team.write_raw("tasks.json", "[" * 100000 + "]" * 100000)
         self.team.write_raw("live.json", "[" * 100000)
@@ -557,9 +557,9 @@ class NeverRaisesTest(TeamTestCase):
 
 
 class JsonlLineSplittingTest(TeamTestCase):
-    """DEF-1: str.splitlines() also splits on U+2028, U+0085, \\x1c-\\x1e, \\x0b, \\x0c."""
+    """Regression (DEF-1): splitlines() also splits on U+2028, U+0085, \\x1c-\\x1e, \\x0b."""
 
-    @unittest.expectedFailure  # DEF-1: reader splits JSONL lines on raw U+2028 / U+0085 etc.
+    # regression (DEF-1): JSONL lines are split on newline only (not on U+2028 etc.)
     def test_raw_unicode_line_separators_inside_json_string(self):
         # the team writers use ensure_ascii=False, so such characters land raw in the file
         for sep in ("\u2028", "\u2029", "\x85", "\x0b", "\x0c", "\x1c", "\x1d", "\x1e"):

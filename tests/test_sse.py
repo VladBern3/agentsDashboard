@@ -254,9 +254,7 @@ class StreamLifecycleTest(ServerTestCase):
         self.addCleanup(s.close)
         s.bind(("127.0.0.1", port))
 
-    # DEF-4: a busy port raises AttributeError('stopping') instead of OSError (server_close runs
-    # inside TCPServer.__init__ before self.stopping exists), and main() only catches OSError.
-    @unittest.expectedFailure
+    # regression (DEF-4): a busy port must raise OSError (not AttributeError) and main() returns 1
     def test_second_server_on_busy_port_raises_oserror(self):
         from helpers import server_mod
 
@@ -264,7 +262,6 @@ class StreamLifecycleTest(ServerTestCase):
         with self.assertRaises(OSError):
             server_mod.make_server(self.team.path, port=srv.port)
 
-    @unittest.expectedFailure
     def test_main_reports_busy_port_and_returns_1(self):
         from helpers import server_mod
 
@@ -277,8 +274,7 @@ class StreamLifecycleTest(ServerTestCase):
 
 
 class StreamErrorTest(ServerTestCase):
-    # DEF-3: a lone surrogate makes encode("utf-8") raise and kills the stream
-    @unittest.expectedFailure
+    # regression (DEF-3): a lone surrogate must not kill the stream
     def test_stream_survives_lone_surrogate_in_data(self):
         self.team.write_raw(
             "events.jsonl",
