@@ -78,7 +78,7 @@ def _read_json(path: Path, source: str, warnings: list[dict[str, str]]) -> Any:
         return None
     try:
         return json.loads(text)
-    except ValueError:
+    except (ValueError, RecursionError):
         warnings.append({"source": source, "message": "file is not valid JSON (skipped)"})
         return None
 
@@ -89,12 +89,13 @@ def _read_jsonl(
     """Return the JSON objects of a JSONL file and the number of unparsable lines."""
     rows: list[dict[str, Any]] = []
     bad = 0
-    for line in _read_text(path, source, warnings).splitlines():
+    for line in _read_text(path, source, warnings).split("\n"):
+        line = line.removesuffix("\r")
         if not line.strip():
             continue
         try:
             row = json.loads(line)
-        except ValueError:
+        except (ValueError, RecursionError):
             bad += 1
             continue
         if isinstance(row, dict):

@@ -77,8 +77,8 @@ class DashboardServer(ThreadingHTTPServer):
     keepalive: float
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self.stopping = threading.Event()  # before bind: server_close() may run on failure
         super().__init__(*args, **kwargs)
-        self.stopping = threading.Event()
 
     def shutdown(self) -> None:
         self.stopping.set()
@@ -125,7 +125,7 @@ def _agent_states(doc: dict[str, Any]) -> list[tuple[str, str]]:
 
 
 def _encode(doc: dict[str, Any]) -> str:
-    return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(doc, ensure_ascii=True, separators=(",", ":"))
 
 
 class Handler(BaseHTTPRequestHandler):
