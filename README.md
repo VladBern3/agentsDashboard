@@ -8,8 +8,57 @@ nothing from `backend/`, `frontend/` or `.claude/team/*.py`, talks to no databas
 and its only interface is the files in the team directory. It can be moved to its own
 repository and pointed at any project that uses the same team-directory format.
 
-> Status: contract fixed, implementation in progress. Usage, demo and limitations are completed
-> when the work is integrated.
+## Quick start
+
+```
+# watch this repository's team (default team dir: <git root>/.claude/team)
+python tools/agent-dashboard/server/server.py
+# then open http://127.0.0.1:8095/
+
+# watch another project's team
+python tools/agent-dashboard/server/server.py --team-dir D:/other-project/.claude/team --port 8096
+
+# try it on demo data (writes only to a new temp dir and prints the run command)
+python tools/agent-dashboard/tests/make_demo.py                 # lead + frontend working, backend blocked, qa in review
+python tools/agent-dashboard/tests/make_demo.py --scenario stale   # idle / no_signal / offline / waiting
+python tools/agent-dashboard/tests/make_demo.py --scenario crashed
+```
+
+Stop the server with Ctrl+C. Requirements: Python 3.13, a modern browser. No packages, no build.
+`/?mock=1` shows a static example without any team directory.
+
+## Using it in another project
+
+The dashboard needs only a team directory with these files (all optional, all read-only):
+`live.json`, `activity.jsonl` (written by the activity hook), `tasks.json`, `events.jsonl`,
+`meta.json` (written by the task tool). Copy `tools/agent-dashboard/` anywhere and point
+`--team-dir` at that directory. Agent names are the four fixed roles listed below. A team
+with other role names needs a change to `AGENT_NAMES` in `server/state.py`.
+
+## Tests
+
+```
+python -m unittest discover -s tools/agent-dashboard/tests
+cd backend; uv run ruff check --config pyproject.toml ../tools/agent-dashboard; uv run ruff format --check --config pyproject.toml ../tools/agent-dashboard
+```
+
+Tests build their fixtures in temp dirs and start servers on free ports. They never read the
+real team directory.
+
+## Limitations
+
+- Local only: binds `127.0.0.1` and has no authentication. Do not expose or proxy it.
+- Read-only: it shows the team, it cannot start, stop or approve anything.
+- States are derived from hook data. A crashed session stays `working` in `live.json` and is
+  shown as `no_signal` after 10 min, or `offline` (lead) after 12 h. Approval waits are only
+  seen when Claude Code sends a permission `Notification`.
+- Subagents are only seen through the Team Lead's tool hooks. Activity of other Claude sessions
+  is ignored.
+- `events` are capped at the last 2000 and `activity` at the last 5000 lines. The feed shows the
+  newest 300 matching items.
+- Change detection polls file mtimes once a second, and threshold-only changes are noticed within
+  15 s.
+- Layout is designed for screens 1280 px and wider.
 
 ## Layout
 
