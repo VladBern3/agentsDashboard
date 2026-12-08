@@ -18,8 +18,9 @@ WEB_DIR = TOOL_DIR / "web"
 if str(SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(SERVER_DIR))
 
-import server as server_mod  # noqa: E402
 import state as state_mod  # noqa: E402
+
+import server as server_mod  # noqa: E402
 
 NOW = datetime(2026, 12, 8, 12, 0, 0, tzinfo=UTC)
 SENTINEL = "SENTINEL-LEAD-TOKEN-9f3a7c"

@@ -1,0 +1,4 @@
+# Keep LF in the repo and working tree.
+* text=auto eol=lf
+*.png binary
+*.ico binary

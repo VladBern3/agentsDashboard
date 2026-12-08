@@ -1,6 +1,6 @@
 """Create a realistic demo team directory for the agent dashboard (timestamps relative to now).
 
-    python tools/agent-dashboard/tests/make_demo.py [--out DIR] [--scenario main|stale|crashed]
+    python tests/make_demo.py [--out DIR] [--scenario main|stale|crashed]
 
 Scenarios (the four cards can show four states at once, so there are three data sets):
     main     team-lead working, frontend-dev working (2 instances), backend-dev blocked,
@@ -414,7 +414,8 @@ def main(argv: list[str] | None = None) -> int:
     others = ", ".join(s for s in sorted(SCENARIOS) if s != args.scenario)
     print(f"(other scenarios: {others}; --scenario shows idle / no_signal / offline / waiting)")
     print("Run:")
-    print(f"python tools/agent-dashboard/server/server.py --team-dir {out} --port 8095")
+    server = (Path(__file__).resolve().parent.parent / "server" / "server.py").as_posix()
+    print(f"python {server} --team-dir {out} --port 8095")
     return 0
 
 

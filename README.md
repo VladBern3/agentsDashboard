@@ -3,25 +3,27 @@
 A local, read-only dashboard for a Claude Code agent team (Team Lead + subagents). It shows
 what each agent is doing right now, the task board, a timeline and an event feed.
 
-It is a developer tool and is **not part of any product it watches** (here: prnt.cz). It imports
-nothing from `backend/`, `frontend/` or `.claude/team/*.py`, talks to no database or service,
-and its only interface is the files in the team directory. It can be moved to its own
-repository and pointed at any project that uses the same team-directory format.
+It is a developer tool and is **not part of any product it watches**. It imports nothing from
+the watched project, talks to no database or service, and its only interface is the files in
+the project's team directory (`.claude/team/`). Point it at any project that uses this
+team-directory format. It was first built for (and by) the agent team of the prnt.cz project.
 
 ## Quick start
 
 ```
-# watch this repository's team (default team dir: <git root>/.claude/team)
-python tools/agent-dashboard/server/server.py
+# watch a project's team: run it from inside the project (default team dir:
+# <git root of the current directory>/.claude/team; worktrees resolve to the primary checkout)
+cd G:/path/to/project
+python G:/path/to/agent-dashboard/server/server.py
 # then open http://127.0.0.1:8095/
 
-# watch another project's team
-python tools/agent-dashboard/server/server.py --team-dir D:/other-project/.claude/team --port 8096
+# or name the team directory explicitly (from anywhere)
+python server/server.py --team-dir G:/path/to/project/.claude/team --port 8096
 
 # try it on demo data (writes only to a new temp dir and prints the run command)
-python tools/agent-dashboard/tests/make_demo.py                 # lead + frontend working, backend blocked, qa in review
-python tools/agent-dashboard/tests/make_demo.py --scenario stale   # idle / no_signal / offline / waiting
-python tools/agent-dashboard/tests/make_demo.py --scenario crashed
+python tests/make_demo.py                    # lead + frontend working, backend blocked, qa in review
+python tests/make_demo.py --scenario stale   # idle / no_signal / offline / waiting
+python tests/make_demo.py --scenario crashed
 ```
 
 Stop the server with Ctrl+C. Requirements: Python 3.13, a modern browser. No packages, no build.
@@ -31,15 +33,15 @@ Stop the server with Ctrl+C. Requirements: Python 3.13, a modern browser. No pac
 
 The dashboard needs only a team directory with these files (all optional, all read-only):
 `live.json`, `activity.jsonl` (written by the activity hook), `tasks.json`, `events.jsonl`,
-`meta.json` (written by the task tool). Copy `tools/agent-dashboard/` anywhere and point
+`meta.json` (written by the task tool). Run the dashboard from that project or point
 `--team-dir` at that directory. Agent names are the four fixed roles listed below. A team
 with other role names needs a change to `AGENT_NAMES` in `server/state.py`.
 
 ## Tests
 
 ```
-python -m unittest discover -s tools/agent-dashboard/tests
-cd backend; uv run ruff check --config pyproject.toml ../tools/agent-dashboard; uv run ruff format --check --config pyproject.toml ../tools/agent-dashboard
+python -m unittest discover -s tests
+uvx ruff check . ; uvx ruff format --check .   # settings in ruff.toml
 ```
 
 Tests build their fixtures in temp dirs and start servers on free ports. They never read the
@@ -72,7 +74,7 @@ real team directory.
 ## Running
 
 ```
-python tools/agent-dashboard/server/server.py [--team-dir PATH] [--port 8095]
+python server/server.py [--team-dir PATH] [--port 8095]
 ```
 
 - Listens on `127.0.0.1` only (never `0.0.0.0`), no authentication.

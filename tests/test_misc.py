@@ -278,9 +278,8 @@ class DemoDataTest(unittest.TestCase):
             self.assertEqual(md.main(["--out", str(Path(self._tmp.name) / "cli")]), 0)
         text = buf.getvalue()
         out = Path(self._tmp.name) / "cli"
-        self.assertIn(
-            f"python tools/agent-dashboard/server/server.py --team-dir {out} --port 8095", text
-        )
+        server = (Path(md.__file__).resolve().parent.parent / "server" / "server.py").as_posix()
+        self.assertIn(f"python {server} --team-dir {out} --port 8095", text)
         for name, state in SCENARIOS["main"].items():
             self.assertRegex(text, rf"{name}\s+{state}")
         auto = make_demo()
