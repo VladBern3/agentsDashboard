@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Agent team</title>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="mock-banner" class="mock-banner" role="status" hidden>MOCK DATA - this is a static example, not your team</div>
+
+  <header class="top">
+    <div class="top-title">
+      <h1>Agent team</h1>
+      <span id="project" class="chip"></span>
+    </div>
+    <dl class="top-meta">
+      <div><dt>Milestone</dt><dd id="milestone">-</dd></div>
+      <div><dt>Integration branch</dt><dd id="branch" class="mono">-</dd></div>
+      <div><dt>Last update</dt><dd id="updated">-</dd></div>
+    </dl>
+    <div id="conn" class="conn conn-connecting" role="status" aria-live="polite">
+      <span class="conn-icon" aria-hidden="true">...</span><span id="conn-text">connecting</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="warnings" class="warnings" hidden>
+      <strong>Warnings</strong>
+      <ul id="warnings-list"></ul>
+    </div>
+
+    <section id="empty" class="empty" hidden aria-labelledby="empty-title">
+      <h2 id="empty-title">No team activity yet</h2>
+      <p>There are no tasks, events or live agents in the team directory. Start the team from the project root:</p>
+      <pre class="mono"><code>claude --agent team-lead</code></pre>
+      <p>This page updates by itself as soon as the team starts working.</p>
+    </section>
+
+    <section aria-labelledby="agents-title">
+      <div class="section-head">
+        <h2 id="agents-title">Agents</h2>
+        <button id="legend-toggle" type="button" class="btn" aria-expanded="false" aria-controls="legend">Legend</button>
+      </div>
+      <div id="legend" class="legend" hidden></div>
+      <div id="agents" class="agents"></div>
+    </section>
+
+    <section aria-labelledby="board-title">
+      <div class="section-head"><h2 id="board-title">Task board</h2></div>
+      <div id="board" class="board"></div>
+      <details id="closed" class="closed">
+        <summary>Failed and cancelled (<span id="closed-count">0</span>)</summary>
+        <div id="closed-list" class="closed-list"></div>
+      </details>
+    </section>
+
+    <section aria-labelledby="timeline-title">
+      <div class="section-head">
+        <h2 id="timeline-title">Timeline</h2>
+        <div class="seg" role="group" aria-label="Timeline scale">
+          <button type="button" class="btn" data-scale="hour" aria-pressed="false">1 hour</button>
+          <button type="button" class="btn" data-scale="day" aria-pressed="false">Day</button>
+          <button type="button" class="btn" data-scale="all" aria-pressed="true">All</button>
+        </div>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section aria-labelledby="feed-title">
+      <div class="section-head">
+        <h2 id="feed-title">Feed</h2>
+        <div class="filters">
+          <label>Agent <select id="f-agent"></select></label>
+          <label>Task <select id="f-task"></select></label>
+          <label>Type <select id="f-kind"></select></label>
+        </div>
+      </div>
+      <p id="feed-note" class="muted"></p>
+      <ol id="feed" class="feed"></ol>
+    </section>
+  </main>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="panel" class="panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" tabindex="-1" hidden>
+    <div class="panel-head">
+      <h2 id="panel-title"></h2>
+      <button id="panel-close" type="button" class="btn" aria-label="Close task details (Esc)">Close</button>
+    </div>
+    <div id="panel-body" class="panel-body"></div>
+  </aside>
+</body>
+</html>
