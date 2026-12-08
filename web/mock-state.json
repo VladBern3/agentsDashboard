@@ -1,0 +1,1011 @@
+{
+ "schema_version": 1,
+ "server_now": "2026-12-08T01:30:00Z",
+ "project": "example-project",
+ "meta": {
+  "milestone": "M1 - Agent dashboard",
+  "integration_branch": "team/integration/agent-dashboard"
+ },
+ "empty": false,
+ "warnings": [
+  {
+   "source": "events.jsonl",
+   "message": "2 malformed lines skipped"
+  }
+ ],
+ "agents": [
+  {
+   "name": "team-lead",
+   "state": "waiting",
+   "since": "2026-12-08T01:10:00Z",
+   "reason": null,
+   "last_seen": "2026-12-08T01:29:00Z",
+   "instances": 1,
+   "working_instances": 0,
+   "tool": {
+    "name": "Bash",
+    "detail": "git commit -m \"agent-dashboard: contract\"",
+    "started": "2026-12-08T01:10:00Z"
+   },
+   "tool_calls": 212,
+   "task": null,
+   "recent_events": [
+    {
+     "ts": "2026-12-08T01:10:00Z",
+     "source": "activity",
+     "agent": "team-lead",
+     "task_id": null,
+     "kind": "waiting",
+     "text": "Permission needed: git commit"
+    },
+    {
+     "ts": "2026-12-08T01:08:00Z",
+     "source": "task",
+     "agent": "team-lead",
+     "task_id": "TASK-003",
+     "kind": "blocked",
+     "text": "Blocked: waiting for a decision on file watching"
+    },
+    {
+     "ts": "2026-12-08T00:30:00Z",
+     "source": "task",
+     "agent": "team-lead",
+     "task_id": "TASK-005",
+     "kind": "task_started",
+     "text": "Started TASK-005 (attempt 1)"
+    },
+    {
+     "ts": "2026-12-08T00:02:00Z",
+     "source": "activity",
+     "agent": "team-lead",
+     "task_id": null,
+     "kind": "working",
+     "text": "Checking progress"
+    },
+    {
+     "ts": "2026-12-08T00:00:00Z",
+     "source": "task",
+     "agent": "team-lead",
+     "task_id": "TASK-003",
+     "kind": "task_started",
+     "text": "Started TASK-003 (attempt 1)"
+    }
+   ]
+  },
+  {
+   "name": "frontend-dev",
+   "state": "working",
+   "since": "2026-12-07T23:55:00Z",
+   "reason": null,
+   "last_seen": "2026-12-08T01:30:00Z",
+   "instances": 2,
+   "working_instances": 2,
+   "tool": {
+    "name": "Edit",
+    "detail": "Editing web/app.js",
+    "started": "2026-12-08T01:30:00Z"
+   },
+   "tool_calls": 137,
+   "task": {
+    "id": "TASK-002",
+    "title": "Web UI: cards, board, timeline, feed",
+    "status": "in_progress"
+   },
+   "recent_events": [
+    {
+     "ts": "2026-12-08T01:27:00Z",
+     "source": "task",
+     "agent": "frontend-dev",
+     "task_id": "TASK-002",
+     "kind": "progress",
+     "text": "Responsive check at 1280 px"
+    },
+    {
+     "ts": "2026-12-08T01:22:00Z",
+     "source": "task",
+     "agent": "frontend-dev",
+     "task_id": "TASK-002",
+     "kind": "progress",
+     "text": "Feed filters"
+    },
+    {
+     "ts": "2026-12-08T01:15:00Z",
+     "source": "task",
+     "agent": "frontend-dev",
+     "task_id": "TASK-002",
+     "kind": "progress",
+     "text": "Timeline SVG with scale buttons"
+    },
+    {
+     "ts": "2026-12-08T00:55:00Z",
+     "source": "task",
+     "agent": "frontend-dev",
+     "task_id": "TASK-002",
+     "kind": "progress",
+     "text": "Task board and side panel"
+    },
+    {
+     "ts": "2026-12-08T00:35:00Z",
+     "source": "task",
+     "agent": "frontend-dev",
+     "task_id": "TASK-002",
+     "kind": "progress",
+     "text": "Agent cards render in mock mode"
+    }
+   ]
+  },
+  {
+   "name": "backend-dev",
+   "state": "blocked",
+   "since": "2026-12-08T01:08:00Z",
+   "reason": "Waiting for a decision: poll file mtimes or use a watcher library (no new dependencies allowed)",
+   "last_seen": "2026-12-08T01:07:00Z",
+   "instances": 0,
+   "working_instances": 0,
+   "tool": null,
+   "tool_calls": null,
+   "task": {
+    "id": "TASK-003",
+    "title": "Server: SSE stream with change detection",
+    "status": "blocked"
+   },
+   "recent_events": [
+    {
+     "ts": "2026-12-08T01:07:00Z",
+     "source": "activity",
+     "agent": "backend-dev",
+     "task_id": null,
+     "kind": "finished",
+     "text": "Finished"
+    },
+    {
+     "ts": "2026-12-08T01:06:00Z",
+     "source": "activity",
+     "agent": "backend-dev",
+     "task_id": null,
+     "kind": "waiting",
+     "text": "Permission needed: Bash"
+    },
+    {
+     "ts": "2026-12-08T01:05:00Z",
+     "source": "task",
+     "agent": "backend-dev",
+     "task_id": "TASK-003",
+     "kind": "progress",
+     "text": "Polling versus watcher: needs a decision"
+    },
+    {
+     "ts": "2026-12-08T00:50:00Z",
+     "source": "task",
+     "agent": "backend-dev",
+     "task_id": "TASK-003",
+     "kind": "progress",
+     "text": "Change detection by mtime and size"
+    },
+    {
+     "ts": "2026-12-08T00:20:00Z",
+     "source": "task",
+     "agent": "backend-dev",
+     "task_id": "TASK-003",
+     "kind": "progress",
+     "text": "Stream handler sends the first state event"
+    }
+   ]
+  },
+  {
+   "name": "qa-engineer",
+   "state": "review",
+   "since": "2026-12-08T01:18:00Z",
+   "reason": "testing",
+   "last_seen": "2026-12-08T01:00:00Z",
+   "instances": 0,
+   "working_instances": 0,
+   "tool": null,
+   "tool_calls": null,
+   "task": {
+    "id": "TASK-005",
+    "title": "Contract tests for /api/state",
+    "status": "testing"
+   },
+   "recent_events": [
+    {
+     "ts": "2026-12-08T01:00:00Z",
+     "source": "activity",
+     "agent": "qa-engineer",
+     "task_id": null,
+     "kind": "finished",
+     "text": "Finished"
+    },
+    {
+     "ts": "2026-12-08T00:46:00Z",
+     "source": "activity",
+     "agent": "qa-engineer",
+     "task_id": null,
+     "kind": "working",
+     "text": "Permission granted"
+    },
+    {
+     "ts": "2026-12-08T00:45:00Z",
+     "source": "activity",
+     "agent": "qa-engineer",
+     "task_id": null,
+     "kind": "waiting",
+     "text": "Permission needed: Bash"
+    },
+    {
+     "ts": "2026-12-08T00:42:00Z",
+     "source": "task",
+     "agent": "qa-engineer",
+     "task_id": "TASK-005",
+     "kind": "testing_started",
+     "text": "Writing contract tests"
+    },
+    {
+     "ts": "2026-12-08T00:30:00Z",
+     "source": "activity",
+     "agent": "qa-engineer",
+     "task_id": null,
+     "kind": "working",
+     "text": "Started"
+    }
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "id": "TASK-001",
+   "title": "Server: state builder reading the team directory",
+   "description": "Read live.json, activity.jsonl, tasks.json, events.jsonl and meta.json and compute agent states.",
+   "owner": "backend-dev",
+   "priority": "high",
+   "status": "done",
+   "depends_on": [],
+   "files": [
+    "tools/agent-dashboard/server/state.py"
+   ],
+   "branch": "team/backend-dev/TASK-001",
+   "worktree": null,
+   "base_commit": "a9c6c692d370ddd86aa82f4631987d27a168603d",
+   "commit_sha": "3fa9c1e7d2b84e60a1c5d9f0b7e3a2c4d6f81234",
+   "acceptance_criteria": [
+    "build_state returns the documented schema",
+    "Malformed lines are skipped and counted in warnings"
+   ],
+   "verification": [
+    "python -m unittest discover tools/agent-dashboard/tests"
+   ],
+   "blocker": null,
+   "attempts": 1,
+   "created_at": "2026-12-07T20:30:00Z",
+   "started_at": "2026-12-07T20:40:00Z",
+   "updated_at": "2026-12-07T23:00:00Z",
+   "completed_at": "2026-12-07T23:00:00Z"
+  },
+  {
+   "id": "TASK-002",
+   "title": "Web UI: cards, board, timeline, feed",
+   "description": "Vanilla HTML/CSS/JS dashboard served statically by the Python server.",
+   "owner": "frontend-dev",
+   "priority": "high",
+   "status": "in_progress",
+   "depends_on": [
+    "TASK-001"
+   ],
+   "files": [
+    "tools/agent-dashboard/web/"
+   ],
+   "branch": "team/frontend-dev/TASK-002",
+   "worktree": ".claude/worktrees/agent-1",
+   "base_commit": "a9c6c692d370ddd86aa82f4631987d27a168603d",
+   "commit_sha": null,
+   "acceptance_criteria": [
+    "Four agent cards with state, duration and current tool",
+    "Task board with side panel",
+    "SVG timeline with scale buttons",
+    "Merged feed with filters",
+    "No innerHTML anywhere"
+   ],
+   "verification": [
+    "Open /?mock=1 and check every section",
+    "Check light and dark mode"
+   ],
+   "blocker": null,
+   "attempts": 1,
+   "created_at": "2026-12-07T22:10:00Z",
+   "started_at": "2026-12-07T23:55:00Z",
+   "updated_at": "2026-12-08T01:27:00Z",
+   "completed_at": null
+  },
+  {
+   "id": "TASK-003",
+   "title": "Server: SSE stream with change detection",
+   "description": null,
+   "owner": "backend-dev",
+   "priority": "high",
+   "status": "blocked",
+   "depends_on": [
+    "TASK-001"
+   ],
+   "files": [
+    "tools/agent-dashboard/server/server.py"
+   ],
+   "branch": "team/backend-dev/TASK-003",
+   "worktree": null,
+   "base_commit": "a9c6c692d370ddd86aa82f4631987d27a168603d",
+   "commit_sha": null,
+   "acceptance_criteria": [
+    "Sends a state event on connect",
+    "Re-sends on file change within 2 s",
+    "Sends keep-alive every 15 s"
+   ],
+   "verification": [
+    "python -m unittest tests.test_stream"
+   ],
+   "blocker": "Waiting for a decision: poll file mtimes or use a watcher library (no new dependencies allowed)",
+   "attempts": 1,
+   "created_at": "2026-12-07T22:10:00Z",
+   "started_at": "2026-12-08T00:00:00Z",
+   "updated_at": "2026-12-08T01:08:00Z",
+   "completed_at": null
+  },
+  {
+   "id": "TASK-004",
+   "title": "Demo data generator",
+   "description": null,
+   "owner": "qa-engineer",
+   "priority": "medium",
+   "status": "todo",
+   "depends_on": [
+    "TASK-002",
+    "TASK-003"
+   ],
+   "files": [
+    "tools/agent-dashboard/tests/make_demo.py"
+   ],
+   "branch": null,
+   "worktree": null,
+   "base_commit": null,
+   "commit_sha": null,
+   "acceptance_criteria": [
+    "Writes a realistic team directory into a temp folder"
+   ],
+   "verification": [
+    "python tools/agent-dashboard/tests/make_demo.py --out <dir>"
+   ],
+   "blocker": null,
+   "attempts": 0,
+   "created_at": "2026-12-07T22:10:00Z",
+   "started_at": null,
+   "updated_at": "2026-12-07T22:10:00Z",
+   "completed_at": null
+  },
+  {
+   "id": "TASK-005",
+   "title": "Contract tests for /api/state",
+   "description": null,
+   "owner": "qa-engineer",
+   "priority": "medium",
+   "status": "testing",
+   "depends_on": [
+    "TASK-001"
+   ],
+   "files": [
+    "tools/agent-dashboard/tests/test_state.py"
+   ],
+   "branch": "team/qa-engineer/TASK-005",
+   "worktree": null,
+   "base_commit": "a9c6c692d370ddd86aa82f4631987d27a168603d",
+   "commit_sha": null,
+   "acceptance_criteria": [
+    "Every agent state row of the README table is covered"
+   ],
+   "verification": [
+    "python -m unittest discover tools/agent-dashboard/tests"
+   ],
+   "blocker": null,
+   "attempts": 1,
+   "created_at": "2026-12-07T22:10:00Z",
+   "started_at": "2026-12-08T00:30:00Z",
+   "updated_at": "2026-12-08T01:18:00Z",
+   "completed_at": null
+  },
+  {
+   "id": "TASK-006",
+   "title": "Browser notifications on blocked",
+   "description": null,
+   "owner": "frontend-dev",
+   "priority": "low",
+   "status": "failed",
+   "depends_on": [
+    "TASK-001"
+   ],
+   "files": [
+    "tools/agent-dashboard/web/notify.js"
+   ],
+   "branch": null,
+   "worktree": null,
+   "base_commit": null,
+   "commit_sha": null,
+   "acceptance_criteria": [
+    "Notification when an agent becomes blocked"
+   ],
+   "verification": [
+    "Manual check"
+   ],
+   "blocker": "Out of scope: the dashboard stays read-only and silent",
+   "attempts": 3,
+   "created_at": "2026-12-07T21:20:00Z",
+   "started_at": "2026-12-07T22:10:00Z",
+   "updated_at": "2026-12-07T23:30:00Z",
+   "completed_at": null
+  },
+  {
+   "id": "TASK-007",
+   "title": "Export timeline as PNG",
+   "description": null,
+   "owner": "frontend-dev",
+   "priority": "low",
+   "status": "cancelled",
+   "depends_on": [],
+   "files": [
+    "tools/agent-dashboard/web/export.js"
+   ],
+   "branch": null,
+   "worktree": null,
+   "base_commit": null,
+   "commit_sha": null,
+   "acceptance_criteria": [
+    "PNG file is downloaded"
+   ],
+   "verification": [
+    "Manual check"
+   ],
+   "blocker": null,
+   "attempts": 0,
+   "created_at": "2026-12-07T21:20:00Z",
+   "started_at": null,
+   "updated_at": "2026-12-07T22:30:00Z",
+   "completed_at": null
+  },
+  {
+   "id": "TASK-008",
+   "title": "Document usage and limitations",
+   "description": null,
+   "owner": "team-lead",
+   "priority": "low",
+   "status": "todo",
+   "depends_on": [
+    "TASK-002"
+   ],
+   "files": [
+    "tools/agent-dashboard/README.md"
+   ],
+   "branch": null,
+   "worktree": null,
+   "base_commit": null,
+   "commit_sha": null,
+   "acceptance_criteria": [
+    "README has Usage, Demo and Limitations sections"
+   ],
+   "verification": [
+    "Read the README"
+   ],
+   "blocker": null,
+   "attempts": 0,
+   "created_at": "2026-12-07T22:10:00Z",
+   "started_at": null,
+   "updated_at": "2026-12-07T22:10:00Z",
+   "completed_at": null
+  }
+ ],
+ "events": [
+  {
+   "ts": "2026-12-07T20:30:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-001",
+   "type": "task_created",
+   "message": "Created TASK-001"
+  },
+  {
+   "ts": "2026-12-07T20:40:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-001",
+   "type": "task_started",
+   "message": "Started TASK-001 (attempt 1)"
+  },
+  {
+   "ts": "2026-12-07T21:00:00Z",
+   "agent": "backend-dev",
+   "task_id": "TASK-001",
+   "type": "progress",
+   "message": "state.py reads all five input files"
+  },
+  {
+   "ts": "2026-12-07T21:30:00Z",
+   "agent": "backend-dev",
+   "task_id": "TASK-001",
+   "type": "progress",
+   "message": "Agent state table implemented"
+  },
+  {
+   "ts": "2026-12-07T21:55:00Z",
+   "agent": "backend-dev",
+   "task_id": "TASK-001",
+   "type": "progress",
+   "message": "Malformed line handling and warnings added"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-002",
+   "type": "task_created",
+   "message": "Created TASK-002"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-003",
+   "type": "task_created",
+   "message": "Created TASK-003"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-004",
+   "type": "task_created",
+   "message": "Created TASK-004"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-005",
+   "type": "task_created",
+   "message": "Created TASK-005"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-006",
+   "type": "task_created",
+   "message": "Created TASK-006"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-007",
+   "type": "task_created",
+   "message": "Created TASK-007"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-008",
+   "type": "task_created",
+   "message": "Created TASK-008"
+  },
+  {
+   "ts": "2026-12-07T22:10:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-006",
+   "type": "task_started",
+   "message": "Started TASK-006 (attempt 1)"
+  },
+  {
+   "ts": "2026-12-07T22:20:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-006",
+   "type": "progress",
+   "message": "Notification prototype works"
+  },
+  {
+   "ts": "2026-12-07T22:30:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-007",
+   "type": "cancelled",
+   "message": "Cancelled: not needed"
+  },
+  {
+   "ts": "2026-12-07T22:35:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-006",
+   "type": "resumed",
+   "message": "Resumed TASK-006 (attempt 2)"
+  },
+  {
+   "ts": "2026-12-07T22:50:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-006",
+   "type": "resumed",
+   "message": "Resumed TASK-006 (attempt 3)"
+  },
+  {
+   "ts": "2026-12-07T22:55:00Z",
+   "agent": "backend-dev",
+   "task_id": "TASK-001",
+   "type": "review_requested",
+   "message": "Ready for review"
+  },
+  {
+   "ts": "2026-12-07T22:58:00Z",
+   "agent": "qa-engineer",
+   "task_id": "TASK-001",
+   "type": "review_completed",
+   "message": "Review passed, no findings"
+  },
+  {
+   "ts": "2026-12-07T22:59:00Z",
+   "agent": "qa-engineer",
+   "task_id": "TASK-001",
+   "type": "testing_started",
+   "message": "Running the unit tests"
+  },
+  {
+   "ts": "2026-12-07T23:00:00Z",
+   "agent": "qa-engineer",
+   "task_id": "TASK-001",
+   "type": "testing_completed",
+   "message": "All tests passed"
+  },
+  {
+   "ts": "2026-12-07T23:00:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-001",
+   "type": "merge_started",
+   "message": "Merging TASK-001"
+  },
+  {
+   "ts": "2026-12-07T23:01:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-001",
+   "type": "merged",
+   "message": "Merged TASK-001 as 3fa9c1e"
+  },
+  {
+   "ts": "2026-12-07T23:01:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-001",
+   "type": "done",
+   "message": "TASK-001 done"
+  },
+  {
+   "ts": "2026-12-07T23:30:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-006",
+   "type": "failed",
+   "message": "Failed: out of scope, dashboard stays read-only"
+  },
+  {
+   "ts": "2026-12-07T23:55:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-002",
+   "type": "task_started",
+   "message": "Started TASK-002 (attempt 1)"
+  },
+  {
+   "ts": "2026-12-08T00:00:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-003",
+   "type": "task_started",
+   "message": "Started TASK-003 (attempt 1)"
+  },
+  {
+   "ts": "2026-12-08T00:05:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-002",
+   "type": "progress",
+   "message": "Read the README contract"
+  },
+  {
+   "ts": "2026-12-08T00:15:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-002",
+   "type": "progress",
+   "message": "index.html skeleton and CSS tokens"
+  },
+  {
+   "ts": "2026-12-08T00:20:00Z",
+   "agent": "backend-dev",
+   "task_id": "TASK-003",
+   "type": "progress",
+   "message": "Stream handler sends the first state event"
+  },
+  {
+   "ts": "2026-12-08T00:30:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-005",
+   "type": "task_started",
+   "message": "Started TASK-005 (attempt 1)"
+  },
+  {
+   "ts": "2026-12-08T00:35:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-002",
+   "type": "progress",
+   "message": "Agent cards render in mock mode"
+  },
+  {
+   "ts": "2026-12-08T00:42:00Z",
+   "agent": "qa-engineer",
+   "task_id": "TASK-005",
+   "type": "testing_started",
+   "message": "Writing contract tests"
+  },
+  {
+   "ts": "2026-12-08T00:50:00Z",
+   "agent": "backend-dev",
+   "task_id": "TASK-003",
+   "type": "progress",
+   "message": "Change detection by mtime and size"
+  },
+  {
+   "ts": "2026-12-08T00:55:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-002",
+   "type": "progress",
+   "message": "Task board and side panel"
+  },
+  {
+   "ts": "2026-12-08T01:05:00Z",
+   "agent": "backend-dev",
+   "task_id": "TASK-003",
+   "type": "progress",
+   "message": "Polling versus watcher: needs a decision"
+  },
+  {
+   "ts": "2026-12-08T01:08:00Z",
+   "agent": "team-lead",
+   "task_id": "TASK-003",
+   "type": "blocked",
+   "message": "Blocked: waiting for a decision on file watching"
+  },
+  {
+   "ts": "2026-12-08T01:15:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-002",
+   "type": "progress",
+   "message": "Timeline SVG with scale buttons"
+  },
+  {
+   "ts": "2026-12-08T01:22:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-002",
+   "type": "progress",
+   "message": "Feed filters"
+  },
+  {
+   "ts": "2026-12-08T01:27:00Z",
+   "agent": "frontend-dev",
+   "task_id": "TASK-002",
+   "type": "progress",
+   "message": "Responsive check at 1280 px"
+  }
+ ],
+ "activity": [
+  {
+   "ts": "2026-12-07T20:20:00Z",
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "working",
+   "detail": "Planning the milestone"
+  },
+  {
+   "ts": "2026-12-07T20:38:00Z",
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "idle",
+   "detail": "Waiting for the user"
+  },
+  {
+   "ts": "2026-12-07T20:40:00Z",
+   "agent": "backend-dev",
+   "agent_id": "be-1",
+   "state": "working",
+   "detail": "Started"
+  },
+  {
+   "ts": "2026-12-07T22:50:00Z",
+   "agent": "qa-engineer",
+   "agent_id": "qa-1",
+   "state": "working",
+   "detail": "Reviewing TASK-001"
+  },
+  {
+   "ts": "2026-12-07T23:00:00Z",
+   "agent": "qa-engineer",
+   "agent_id": "qa-1",
+   "state": "finished",
+   "detail": "Finished"
+  },
+  {
+   "ts": "2026-12-07T23:00:00Z",
+   "agent": "backend-dev",
+   "agent_id": "be-1",
+   "state": "finished",
+   "detail": "Finished"
+  },
+  {
+   "ts": "2026-12-07T23:50:00Z",
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "working",
+   "detail": "Dispatching TASK-002 and TASK-003"
+  },
+  {
+   "ts": "2026-12-07T23:54:00Z",
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "idle",
+   "detail": "Waiting for the user"
+  },
+  {
+   "ts": "2026-12-07T23:55:00Z",
+   "agent": "frontend-dev",
+   "agent_id": "fe-1",
+   "state": "working",
+   "detail": "Started"
+  },
+  {
+   "ts": "2026-12-08T00:00:00Z",
+   "agent": "backend-dev",
+   "agent_id": "be-2",
+   "state": "working",
+   "detail": "Started"
+  },
+  {
+   "ts": "2026-12-08T00:02:00Z",
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "working",
+   "detail": "Checking progress"
+  },
+  {
+   "ts": "2026-12-08T00:30:00Z",
+   "agent": "frontend-dev",
+   "agent_id": "fe-2",
+   "state": "working",
+   "detail": "Started"
+  },
+  {
+   "ts": "2026-12-08T00:30:00Z",
+   "agent": "qa-engineer",
+   "agent_id": "qa-2",
+   "state": "working",
+   "detail": "Started"
+  },
+  {
+   "ts": "2026-12-08T00:45:00Z",
+   "agent": "qa-engineer",
+   "agent_id": "qa-2",
+   "state": "waiting",
+   "detail": "Permission needed: Bash"
+  },
+  {
+   "ts": "2026-12-08T00:46:00Z",
+   "agent": "qa-engineer",
+   "agent_id": "qa-2",
+   "state": "working",
+   "detail": "Permission granted"
+  },
+  {
+   "ts": "2026-12-08T01:00:00Z",
+   "agent": "qa-engineer",
+   "agent_id": "qa-2",
+   "state": "finished",
+   "detail": "Finished"
+  },
+  {
+   "ts": "2026-12-08T01:06:00Z",
+   "agent": "backend-dev",
+   "agent_id": "be-2",
+   "state": "waiting",
+   "detail": "Permission needed: Bash"
+  },
+  {
+   "ts": "2026-12-08T01:07:00Z",
+   "agent": "backend-dev",
+   "agent_id": "be-2",
+   "state": "finished",
+   "detail": "Finished"
+  },
+  {
+   "ts": "2026-12-08T01:10:00Z",
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "waiting",
+   "detail": "Permission needed: git commit"
+  }
+ ],
+ "timeline": [
+  {
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "working",
+   "start": "2026-12-07T20:20:00Z",
+   "end": "2026-12-07T20:38:00Z"
+  },
+  {
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "working",
+   "start": "2026-12-07T23:50:00Z",
+   "end": "2026-12-07T23:54:00Z"
+  },
+  {
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "working",
+   "start": "2026-12-08T00:02:00Z",
+   "end": "2026-12-08T01:10:00Z"
+  },
+  {
+   "agent": "team-lead",
+   "agent_id": "lead-1",
+   "state": "waiting",
+   "start": "2026-12-08T01:10:00Z",
+   "end": null
+  },
+  {
+   "agent": "backend-dev",
+   "agent_id": "be-1",
+   "state": "working",
+   "start": "2026-12-07T20:40:00Z",
+   "end": "2026-12-07T23:00:00Z"
+  },
+  {
+   "agent": "backend-dev",
+   "agent_id": "be-2",
+   "state": "working",
+   "start": "2026-12-08T00:00:00Z",
+   "end": "2026-12-08T01:06:00Z"
+  },
+  {
+   "agent": "backend-dev",
+   "agent_id": "be-2",
+   "state": "waiting",
+   "start": "2026-12-08T01:06:00Z",
+   "end": "2026-12-08T01:07:00Z"
+  },
+  {
+   "agent": "qa-engineer",
+   "agent_id": "qa-1",
+   "state": "working",
+   "start": "2026-12-07T22:50:00Z",
+   "end": "2026-12-07T23:00:00Z"
+  },
+  {
+   "agent": "qa-engineer",
+   "agent_id": "qa-2",
+   "state": "working",
+   "start": "2026-12-08T00:30:00Z",
+   "end": "2026-12-08T00:45:00Z"
+  },
+  {
+   "agent": "qa-engineer",
+   "agent_id": "qa-2",
+   "state": "waiting",
+   "start": "2026-12-08T00:45:00Z",
+   "end": "2026-12-08T00:46:00Z"
+  },
+  {
+   "agent": "qa-engineer",
+   "agent_id": "qa-2",
+   "state": "working",
+   "start": "2026-12-08T00:46:00Z",
+   "end": "2026-12-08T01:00:00Z"
+  },
+  {
+   "agent": "frontend-dev",
+   "agent_id": "fe-1",
+   "state": "working",
+   "start": "2026-12-07T23:55:00Z",
+   "end": null
+  },
+  {
+   "agent": "frontend-dev",
+   "agent_id": "fe-2",
+   "state": "working",
+   "start": "2026-12-08T00:30:00Z",
+   "end": null
+  }
+ ]
+}
